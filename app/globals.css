@@ -1,0 +1,130 @@
+@import "../styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 34 100% 99%;
+  --foreground: 24 10% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 24 10% 10%;
+  --primary: 20 100% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 28 100% 95%;
+  --secondary-foreground: 20 70% 22%;
+  --muted: 30 26% 94%;
+  --muted-foreground: 25 9% 42%;
+  --accent: 36 100% 92%;
+  --accent-foreground: 22 80% 24%;
+  --border: 26 30% 88%;
+  --input: 26 30% 88%;
+  --ring: 20 100% 55%;
+}
+
+.dark {
+  --background: 220 42% 8%;
+  --foreground: 34 50% 96%;
+  --card: 220 32% 11%;
+  --card-foreground: 34 50% 96%;
+  --primary: 20 100% 58%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 28% 15%;
+  --secondary-foreground: 34 50% 96%;
+  --muted: 220 24% 16%;
+  --muted-foreground: 218 16% 74%;
+  --accent: 221 28% 18%;
+  --accent-foreground: 34 50% 96%;
+  --border: 220 22% 22%;
+  --input: 220 22% 22%;
+  --ring: 20 100% 58%;
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+
+::selection {
+  background: rgba(255, 106, 26, 0.22);
+}
+
+.glass {
+  @apply border border-white/60 bg-white/70 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.07] dark:shadow-[0_24px_80px_rgba(0,0,0,0.34)];
+}
+
+.dark .bg-mesh-light {
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(255, 122, 24, 0.16), transparent 28%),
+    radial-gradient(circle at 78% 12%, rgba(255, 181, 71, 0.08), transparent 24%),
+    linear-gradient(180deg, hsl(220 44% 9%) 0%, hsl(220 38% 10%) 52%, hsl(220 34% 9%) 100%);
+}
+
+.hero-visual-frame {
+  box-shadow:
+    0 36px 120px rgba(255, 106, 26, 0.16),
+    0 18px 64px rgba(15, 23, 42, 0.12);
+}
+
+.dark .hero-visual-frame {
+  box-shadow:
+    0 34px 110px rgba(255, 106, 26, 0.16),
+    0 22px 76px rgba(3, 10, 24, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero-image-polish {
+  filter: saturate(1.02) contrast(1.01);
+}
+
+.dark .hero-image-polish {
+  filter: saturate(1.05) contrast(1.04) brightness(0.92);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+.prose-agency {
+  @apply max-w-none text-muted-foreground;
+}
+
+.prose-agency h2 {
+  @apply mt-10 text-2xl font-semibold tracking-tight text-foreground;
+}
+
+.prose-agency h3 {
+  @apply mt-8 text-xl font-semibold text-foreground;
+}
+
+.prose-agency p {
+  @apply my-5 leading-8;
+}
+
+.prose-agency ul {
+  @apply my-5 list-disc space-y-2 pl-6;
+}
+
+.prose-agency a {
+  @apply font-medium text-primary underline-offset-4 hover:underline;
+}
